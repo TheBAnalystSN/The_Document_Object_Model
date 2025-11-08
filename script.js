@@ -56,3 +56,8 @@ function clearForm() {
   cancelEditBtn.classList.add('hidden');
   clearErrors();
 }
+
+/* Show validation error for a specific field */
+function showError(el, message) {
+  el.textContent = message;
+}
