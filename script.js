@@ -41,3 +41,9 @@ function loadPostsFromStorage() {
     posts = [];
   }
 }
+
+/* Format timestamp to a readable string */
+function formatTimestamp(ts) {
+  const d = new Date(ts);
+  return d.toLocaleString();
+}
