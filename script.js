@@ -67,3 +67,65 @@ function clearErrors() {
   titleError.textContent = '';
   contentError.textContent = '';
 }
+
+/* Render Posts */
+function renderPosts() {
+  // Clear container
+  postsContainer.innerHTML = '';
+
+  if (!posts.length) {
+    noPostMsg.style.display = 'block';
+    return;
+  }
+  noPostMsg.style.display = 'none';
+
+   // Render each post (most recent first)
+  const fragment = document.createDocumentFragment();
+  const sorted = [...posts].sort((a, b) => b.timestamp - a.timestamp);
+
+  for (const post of sorted) {
+    const card = document.createElement('article');
+    card.className = 'post-card';
+    card.setAttribute('data-id', post.id);
+
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'post-title';
+    titleEl.textContent = post.title;
+    card.appendChild(titleEl);
+
+    const meta = document.createElement('div');
+    meta.className = 'post-meta';
+    meta.textContent = `Saved: ${formatTimestamp(post.timestamp)}`;
+    card.appendChild(meta);
+
+    const contentEl = document.createElement('div');
+    contentEl.className = 'post-content';
+    contentEl.textContent = post.content;
+    card.appendChild(contentEl);
+
+    const actions = document.createElement('div');
+    actions.className = 'post-actions';
+
+    const editBtn = document.createElement('button');
+    editBtn.className = 'action-btn edit';
+    editBtn.type = 'button';
+    editBtn.textContent = 'Edit';
+    editBtn.setAttribute('data-action', 'edit');
+    editBtn.setAttribute('data-id', post.id);
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'action-btn delete';
+    deleteBtn.type = 'button';
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.setAttribute('data-action', 'delete');
+    deleteBtn.setAttribute('data-id', post.id);
+
+    actions.appendChild(editBtn);
+    actions.appendChild(deleteBtn);
+
+    card.appendChild(actions);
+    fragment.appendChild(card);
+  }
+
+  postsContainer.appendChild(fragment);
+}
