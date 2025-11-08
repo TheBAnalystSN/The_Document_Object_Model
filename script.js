@@ -24,3 +24,7 @@ function generateId() {
   return `p_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
 }
 
+/* Save posts array to localStorage */
+function savePostsToStorage() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+}
