@@ -129,3 +129,68 @@ function renderPosts() {
 
   postsContainer.appendChild(fragment);
 }
+
+/* ------ Form Submission & Validation ------ */
+function validateForm() {
+  clearErrors();
+  let valid = true;
+
+  const title = titleInput.value.trim();
+  const content = contentInput.value.trim();
+
+  if (!title) {
+    showError(titleError, 'Please enter a title for your post.');
+    valid = false;
+  } else if (title.length > 100) {
+    showError(titleError, 'Title must be 100 characters or fewer.');
+    valid = false;
+  }
+
+  if (!content) {
+    showError(contentError, 'Please add some content for the post.');
+    valid = false;
+  } else if (content.length > 5000) {
+    showError(contentError, 'Content is too long.');
+    valid = false;
+  }
+
+  return valid;
+}
+
+/*  Handle form submit - create new post or update existing post  */
+function handleFormSubmit(e) {
+  e.preventDefault();
+
+  if (!validateForm()) return;
+
+  const title = titleInput.value.trim();
+  const content = contentInput.value.trim();
+
+  if (editingId) {
+    // Update existing post
+    const index = posts.findIndex(p => p.id === editingId);
+    if (index !== -1) {
+      posts[index].title = title;
+      posts[index].content = content;
+      posts[index].timestamp = Date.now(); // update timestamp
+      savePostsToStorage();
+      renderPosts();
+      clearForm();
+    } else {
+      // If editingId is not found, just clear form to reset state
+      clearForm();
+    }
+  } else {
+    // Create new post
+    const newPost = {
+      id: generateId(),
+      title,
+      content,
+      timestamp: Date.now()
+    };
+    posts.push(newPost);
+    savePostsToStorage();
+    renderPosts();
+    clearForm();
+  }
+}
