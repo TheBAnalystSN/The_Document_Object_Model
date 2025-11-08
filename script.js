@@ -194,3 +194,17 @@ function handleFormSubmit(e) {
     clearForm();
   }
 }
+
+/* -------- Edit & Delete Handlers (Event Delegation) -------- */
+function handlePostsContainerClick(e) {
+  const action = e.target?.getAttribute('data-action');
+  const id = e.target?.getAttribute('data-id');
+
+  if (!action || !id) return;
+
+  if (action === 'edit') {
+    startEditPost(id);
+  } else if (action === 'delete') {
+    deletePost(id);
+  }
+}
