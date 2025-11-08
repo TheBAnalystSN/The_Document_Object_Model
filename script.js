@@ -16,3 +16,5 @@ const noPostMsg = document.getElementById('no-post-msg');
 const submitBtn = document.getElementById('submit-btn');
 const cancelEditBtn = document.getElementById('cancel-edit');
 
+/* ---------- Constants ---------- */
+const STORAGE_KEY = 'personal_blog_posts_v1';
