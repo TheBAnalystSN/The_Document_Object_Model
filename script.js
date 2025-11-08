@@ -61,3 +61,9 @@ function clearForm() {
 function showError(el, message) {
   el.textContent = message;
 }
+
+/* Clear all error messages */
+function clearErrors() {
+  titleError.textContent = '';
+  contentError.textContent = '';
+}
