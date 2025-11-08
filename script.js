@@ -4,3 +4,15 @@
 /* ---- Global State ---- */
 let posts = []; // array of post objects { id, title, content, timestamp }
 let editingId = null; // if not null, form is in "edit mode" for this id
+
+/* ---------- DOM Elements ---------- */
+const postForm = document.getElementById('post-form');
+const titleInput = document.getElementById('title');
+const contentInput = document.getElementById('content');
+const titleError = document.getElementById('title-error');
+const contentError = document.getElementById('content-error');
+const postsContainer = document.getElementById('posts-container');
+const noPostMsg = document.getElementById('no-post-msg');
+const submitBtn = document.getElementById('submit-btn');
+const cancelEditBtn = document.getElementById('cancel-edit');
+
