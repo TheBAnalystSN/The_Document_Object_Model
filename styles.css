@@ -32,3 +32,41 @@ header {
 }
 h1 { margin: 0 0 6px; font-size: 1.75rem; }
 .subtitle { margin: 0; color: var(--muted); }
+
+/* Form */
+.form-section {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(19, 35, 47, 0.04);
+  margin-bottom: 16px;
+}
+.form-control {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+.form-control label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.form-control input,
+.form-control textarea {
+  padding: 10px 12px;
+  border: 1px solid #dcdfe6;
+  border-radius: 6px;
+  font-size: 1rem;
+  resize: vertical;
+}
+.form-control input:focus,
+.form-control textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(43,140,255,0.12);
+}
+.error {
+  color: var(--danger);
+  font-size: 0.9rem;
+  margin-top: 6px;
+  min-height: 1.25em;
+}
