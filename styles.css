@@ -133,7 +133,7 @@ button {
   background: #f2f6fb;
   cursor: pointer;
 }
-.action-btn.edit { color: #0652dd; background: #eef6ff; }
+.action-btn.edit { color: #0a3380; background: #eef6ff; }
 .action-btn.delete { color: #b91c1c; background: #fff2f2; }
 
 .muted { color: var(--muted); font-size: 0.95rem; }
