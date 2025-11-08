@@ -235,3 +235,26 @@ function deletePost(id) {
   if (editingId === id) clearForm();
 }
 
+/* ---------- Init ---------- */
+
+function init() {
+  // Load posts from storage
+  loadPostsFromStorage();
+  renderPosts();
+
+  // Event listeners
+  postForm.addEventListener('submit', handleFormSubmit);
+  postsContainer.addEventListener('click', handlePostsContainerClick);
+
+  // Cancel edit button
+  cancelEditBtn.addEventListener('click', () => {
+    clearForm();
+  });
+
+  // Simple accessibility: clear errors on input
+  titleInput.addEventListener('input', () => titleError.textContent = '');
+  contentInput.addEventListener('input', () => contentError.textContent = '');
+}
+
+// Run init on script load
+init();
