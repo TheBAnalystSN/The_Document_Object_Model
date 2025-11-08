@@ -28,3 +28,16 @@ function generateId() {
 function savePostsToStorage() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
 }
+
+/* Load posts from localStorage into global posts array */
+function loadPostsFromStorage() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return;
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) posts = parsed;
+  } catch (e) {
+    console.error('Failed to parse posts from localStorage', e);
+    posts = [];
+  }
+}
