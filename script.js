@@ -221,3 +221,17 @@ function startEditPost(id) {
   cancelEditBtn.classList.remove('hidden');
   titleInput.focus();
 }
+
+/* Delete a post from array and storage, then re-render */
+function deletePost(id) {
+  const confirmed = confirm('Are you sure you want to delete this post?');
+  if (!confirmed) return;
+
+  posts = posts.filter(p => p.id !== id);
+  savePostsToStorage();
+  renderPosts();
+
+  // If we were editing the deleted post, reset the form
+  if (editingId === id) clearForm();
+}
+
