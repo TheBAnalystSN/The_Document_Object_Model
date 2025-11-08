@@ -47,3 +47,12 @@ function formatTimestamp(ts) {
   const d = new Date(ts);
   return d.toLocaleString();
 }
+
+/* Clear form inputs and state */
+function clearForm() {
+  postForm.reset();
+  editingId = null;
+  submitBtn.textContent = 'Add Post';
+  cancelEditBtn.classList.add('hidden');
+  clearErrors();
+}
