@@ -208,3 +208,16 @@ function handlePostsContainerClick(e) {
     deletePost(id);
   }
 }
+
+/* Edit a post: populate form and switch to edit mode */
+function startEditPost(id) {
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+
+  editingId = id;
+  titleInput.value = post.title;
+  contentInput.value = post.content;
+  submitBtn.textContent = 'Update Post';
+  cancelEditBtn.classList.remove('hidden');
+  titleInput.focus();
+}
