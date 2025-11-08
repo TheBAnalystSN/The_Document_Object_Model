@@ -18,3 +18,9 @@ const cancelEditBtn = document.getElementById('cancel-edit');
 
 /* ---------- Constants ---------- */
 const STORAGE_KEY = 'personal_blog_posts_v1';
+
+/* ------ Generate a simple unique ID using timestamp + random number* ------ */
+function generateId() {
+  return `p_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+}
+
