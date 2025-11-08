@@ -1,7 +1,7 @@
 /* Layout */
 :root{
   --max-width: 900px;
-  --accent: #2b8cff;
+  --accent: #771077;
   --muted: #666;
   --danger: #c0392b;
   --bg: #f7f9fc;
@@ -70,3 +70,25 @@ h1 { margin: 0 0 6px; font-size: 1.75rem; }
   margin-top: 6px;
   min-height: 1.25em;
 }
+
+/* Buttons */
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+#submit-btn {
+  background: var(--accent);
+  color: #fff;
+}
+.secondary {
+  background: #eef2f8;
+  color: #111;
+}
+.hidden { display: none; }
