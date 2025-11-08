@@ -38,7 +38,7 @@ h1 { margin: 0 0 6px; font-size: 1.75rem; }
   background: var(--card);
   padding: 16px;
   border-radius: 8px;
-  box-shadow: 0 6px 16px rgba(19, 35, 47, 0.04);
+  box-shadow: 0 6px 16px rgba(68, 9, 9, 0.04);
   margin-bottom: 16px;
 }
 .form-control {
@@ -62,7 +62,7 @@ h1 { margin: 0 0 6px; font-size: 1.75rem; }
 .form-control textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(43,140,255,0.12);
+  box-shadow: 0 0 0 3px rgba(76, 38, 245, 0.12);
 }
 .error {
   color: var(--danger);
@@ -105,7 +105,7 @@ button {
   background: var(--card);
   padding: 12px;
   border-radius: 8px;
-  box-shadow: 0 6px 12px rgba(19, 35, 47, 0.04);
+  box-shadow: 0 6px 12px rgba(22, 34, 59, 0.04);
   border: 1px solid #eef2f6;
 }
 .post-title {
